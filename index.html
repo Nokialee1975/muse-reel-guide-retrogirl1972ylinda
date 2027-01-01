@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初心者向け｜レトロガール1972 山本リンダ風 歌唱ダンスMVガイド（Muse版）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Hiragino Sans", sans-serif; background: #faf7f2; color: #26221d; line-height: 1.7; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 21px; line-height: 1.4; margin-bottom: 8px; }
+  .lead { font-size: 14px; color: #55504a; }
+  .appbtn { display: inline-block; margin-top: 10px; background: #26221d; color: #fff; text-decoration: none; font-size: 14px; padding: 8px 18px; border-radius: 999px; }
+  .steps { display: flex; gap: 4px; margin: 18px 0 6px; flex-wrap: wrap; align-items: center; }
+  .steps span { background: #fff; border: 1px solid #e3ddd2; border-radius: 999px; font-size: 12px; padding: 4px 10px; }
+  .steps i { color: #b3543f; font-style: normal; }
+  section { background: #fff; border: 1px solid #e3ddd2; border-radius: 14px; padding: 16px; margin-top: 16px; }
+  h2 { font-size: 17px; margin-bottom: 8px; }
+  p, li { font-size: 14px; }
+  ul { padding-left: 20px; }
+  .field { margin-top: 10px; }
+  .field label { display: block; font-size: 12px; color: #8a8172; margin-bottom: 2px; }
+  .field input[type="text"], .field textarea { width: 100%; padding: 9px 10px; border: 1px solid #e3ddd2; border-radius: 10px; font-size: 16px; font-family: inherit; line-height: 1.6; background: #fff; color: #26221d; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .card { border: 1px solid #e3ddd2; border-radius: 12px; overflow: hidden; background: #fff; }
+  .card img { width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block; }
+  .card .meta { padding: 6px 8px; font-size: 13px; font-weight: 700; }
+  .outbox { background: #f3efe7; border-radius: 10px; padding: 12px; font-size: 14px; white-space: pre-wrap; margin-top: 10px; max-height: 420px; overflow: auto; }
+  .btn { display: block; width: 100%; text-align: center; margin-top: 10px; padding: 11px; border-radius: 10px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; background: #b3543f; color: #fff; text-decoration: none; }
+  .btn.sub { background: #26221d; }
+  .btn.ghost { background: #fff; color: #26221d; border: 1px solid #e3ddd2; }
+  .note { font-size: 12px; color: #8a8172; margin-top: 10px; }
+  footer { margin-top: 20px; font-size: 12px; color: #8a8172; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>初心者🔰向け｜レトロガール1972 山本リンダ風 歌唱ダンスMVガイド（Muse版）</h1>
+  <p class="lead">Muse に写真と曲の最初の30秒と指示文を渡すだけで作る、1972年歌謡曲風の歌唱ダンスMV。赤いクロップドブラウス、黒ベルボトム、極端な7:3分け、後ろ向きとどや顔ポーズ。</p>
+  <a class="appbtn" href="https://muse.ai" target="_blank" rel="noopener">Muse を開く</a>
+  <div class="steps"><span>指示文を作る</span><i>→</i><span>Muse に貼る</span><i>→</i><span>完成</span></div>
+
+  <section>
+    <h2>① 指示文を作る</h2>
+    <p>🔰はじめての人へ：このガイドは、Muse への<strong>指示文を作るツール</strong>です。まず本人画像を1枚用意してください（顔が大きく、正面に近く、明るい写真。加工で作った自分のキャラクター顔でも可）。曲の最初の30秒も用意してください。下の項目を入れると指示文ができます。出来た指示文をコピーして、写真と音声と一緒に自分の Muse に貼ってください。</p>
+    <div class="field"><label>アカウント名（任意）</label><input type="text" id="f-account" placeholder="例：@your_name"></div>
+    <div class="field"><label>キャラクター設定（写真と一緒に渡す文章）</label><textarea id="f-chara" rows="6">キャラクター名：
+由来・歴史：
+見た目の特徴（顔の決めごと）：
+雰囲気・性格：</textarea></div>
+    <p class="note">写真だけだと顔がブレます。この人の由来や歴史、顔の決めごとを文章で一緒に渡すと、キャラクターとして固定されます。入力内容はこの端末に自動保存され、次回開いたときもそのまま使えます。</p>
+    <div class="grid">
+      <div class="card"><img src="Images/first_frame.webp" alt="ファーストフレーム例"><div class="meta">ファーストフレーム例</div></div>
+      <div class="card"><img src="Images/closeup.webp" alt="顔面アップ例"><div class="meta">顔面アップ例</div></div>
+    </div>
+    <button class="btn" id="make" type="button">指示文を作成</button>
+    <div class="outbox" id="instruction">「指示文を作成」を押すと、ここに Muse への指示文が出ます。</div>
+    <button class="btn sub" id="copy-inst" type="button">指示文をコピー</button>
+    <a class="btn ghost" href="https://muse.ai" target="_blank" rel="noopener">Muse に移動（写真と音声と一緒に貼ってください）</a>
+    <p class="note">口の動きは歌詞の時間割を指定しますが、音素単位の完全なリップシンクは保証されません。</p>
+    <p class="note">使えるのは、自分自身の写真か、許可をもらった人の写真だけです。</p>
+  </section>
+
+  <section>
+    <h2>② キャプション</h2>
+    <div class="outbox" id="caption"></div>
+    <button class="btn sub" id="copy-cap" type="button">キャプションをコピー</button>
+  </section>
+
+  <section>
+    <h2>括弧ルール</h2>
+    <p>{}ウェーブ系、[]止めポーズ、【】高さ・見出し、()ステップ、&lt;&gt;回る・方向転換、「」視線・表情、《》カメラワーク、『』照明・光。</p>
+  </section>
+  <footer>全部AIです。muse-reel-guide を踏襲した補助ツールです。</footer>
+</div>
+<script>
+const PROMPT = '30秒の実写女性歌唱ダンスMV動画を生成してください。縦9:16。音楽は添付の曲の最初の30秒を使い、口の動きは歌詞に合わせてください。\n\n@画像1を動画の最初のフレームとして厳密に使い、全編を通し顔マスター画像と同じ成人女性の顔立ち、髪型、肌の色、体型の比率、衣装、靴、背景を保持してください。顔の形、目、眉、鼻、口、髪型を変えないでください。衣装変更なし、モーフィングなし。右手に手持ちマイクを持ち、右手のマイクは全編を通して口元から離さないでください。左腕だけで指差し、横伸ばし、腰当てをしてください。\n\n【衣装・髪型・質感】\n真っ赤 #D81F2A のサテン光沢クロップドブラウス、裾はへその上でまっすぐ、結び目なし、お腹露出、バルーン／ビショップスリーブを手首で絞る、大きく開いた尖ったシャツカラー。黒 #141414 ハイウエスト床丈ベルボトム、裾大きく広がり横スリット、黒アンクルストラップヒール。大きなフープイヤリング、濃いアイライン、太めの眉、艶のある唇。髪は黒に近いダークブラウンのミディアムショート、トップにボリューム、フェザーレイヤー、分け目は極端に端で頭の左側8割の深い7：3〜8：2分け、センター分けではない、髪のほとんど全部が右へ大きく斜めに流れ額の右半分を覆って右眉と右目にかかり、左側は耳の後ろへ流れて額と左眉が見える、毛先は外へ軽く跳ねる。1970年代日本の歌謡曲風。『1973年のテレビ歌番組をフィルムで撮った質感、強いフィルムグレイン、少し色あせた発色、ハイライトがにじむ、柔らかいコントラスト』。バックミュージシャンは全員日本人男性（アフロヘアや長髪、花柄シャツ、ベルボトム）、コンガ・ドラム・ギター、階段セット、『暗い青紫の背景照明、スポットライト』、金属フレームの台。\n\n【音楽・重心移動】\nテンポ約116〜117BPM、1拍約0.51秒、4拍1小節約2.05秒。{1拍ごとに腰を左右へ振って重心を左足と右足へ交互に移す}。膝は軽く曲げたまま横の揺れを大きく、上下の弾みは小さく。(2拍かけて前へ踏み出し重心を前足へ移す)、[残り2拍で腰をひねって止める]、&lt;小節の頭で半回転して背中を見せ2〜4拍腰を曲げる&gt;、[次のフレーズの頭で正面に戻り左腕を横へ大きく伸ばして指を差す]。上半身は腰より少し遅れてついてきて髪が後から揺れる。右手のマイクは口元に固定する。\n\n《フィッシュアイ、ダッチアングル、スナップズーム、高速オービット、顔アップ、全身ワイド、バンド全体の超ワイドを切り替える》を使い、フラッシュカットは2〜3フレームだけ入れてすぐ鮮明な通常の顔へ戻してください。連続的な激しい点滅にはしないでください。\n\n{90年代ヒップホップとジャズファンクを融合した律動とボディウェーブ}。シンコペーションのところでは[肩と腰を速く小さくピタッと止め（音ハメで止まる）]、スネアの重拍では[きっぱり止まって半拍定格し]、そのまま{流れるようなボディウェーブ}に入ってください。\n\n【歌詞と時間割・口の動きは歌詞に合わせる】\n0.5〜4.5秒：「私の心はウブなのさ」の歌詞に口の動きを合わせて歌う。{1拍ごとに腰を左右へ振って重心を左足と右足へ交互に移し}、(2拍かけて前へ踏み出し)、&lt;フレーズの終わりで半回転して背中を見せ、2〜4拍腰を曲げる&gt;。右手のマイクは口元、左手は腰に当てる。《全身ワイドからプッシュイン、軽いフィッシュアイ》。\n\n5.0〜9.0秒：「いつでも楽しい夢を見て」の歌詞に口の動きを合わせて歌う。[次のフレーズの頭で正面に戻り左腕を横へ大きく伸ばして指を差し]、{連続した左右の重心移動と8字の律動}、&lt;フレーズの終わりで半回転して背中を見せる&gt;。《ダッチアングルのミディアムクローズアップ、スナップズーム》、左手の指先の特写を2〜3フレームだけフラッシュカットで挟んで鮮明な顔へ戻る。\n\n9.5〜14.5秒：「生きていくのが好きなのさ」の歌詞に口の動きを合わせて歌う。&lt;背中向きから大きく振り向きながら正面に戻り&gt;、[左腕を横へ大きく伸ばして指を差し、腰をひねってどや顔ポーズで止まる]。「口を大きく開けて力強く歌い、視線はカメラを直視する」。《顔アップと全身ワイドを切り替える》。\n\n15.0〜19.0秒：「今夜は真っ赤なバラを抱き」の歌詞に口の動きを合わせて歌う。{ボディウェーブと左右の重心移動}、&lt;フレーズの終わりで半回転して背中を見せ、2〜4拍腰を曲げる&gt;。《低い位置のフィッシュアイ、全身構図》。\n\n19.5〜23.0秒：「器量のいい子と踊ろうか」の歌詞に口の動きを合わせて歌う。[正面に戻って左手でカメラを指差し]、{肩と胸から腰を通って骨盤へ伝わるボディウェーブ}、&lt;フレーズの終わりで半回転して背中を見せる&gt;。《高速オービット》、モノクロの顔を2〜3フレームだけ挟んでカラーへ戻る。\n\n23.5〜27.0秒：「それとも優しいあの人に」の歌詞に口の動きを合わせて歌う。[左手を顔の横に当てて目を閉じ、体を反らして歌う]、&lt;フレーズの終わりで半回転して背中を見せる&gt;。《顔アップから全身ワイドへ》。\n\n27.0〜30.0秒：「熱い心をあげようか」の歌詞に口の動きを合わせて歌う。&lt;背中向きから大きく振り向きながら正面に戻り&gt;、[左腕を横へ大きく伸ばして指を差し、腰をひねってどや顔ポーズに入る途中で終わる]。「口を大きく開けて力強く歌い、視線はカメラを直視する」。《スナップズームで顔面アップにし、フェードして終わる》。\n\nダンスの動きにはリアルな体の発力の論理があること。腰と骨盤の移動はすべて足取り、膝、重心移動に支えられ、両足は地面にリアルに接すること。肩、胸、腰、骨盤にははっきり独立した律動の層があること。{ボディウェーブは連続して流れるように}、[重拍の動きは速く正確で、止まりはきれいに]。髪は動きの慣性で自然に揺れ、衣装は体の動きでリアルなシワができること。\n\nプロカメラの録画、自然な肌の質感、わずかなモーションブラー、『リアルな環境光』。元の体型の曲線と細い腰のラインを保ち、衣装は安定し、衣装がずれ落ちたり貫通したりしないこと。歌唱の口の動きは音楽と歌詞に合わせ、台詞はなし。\n\nシンコペーションの音ハメで止まるときは、『横からの街ののネオン光が速く掃過するか色が瞬時に切り替わり』、[肩と腰の音ハメで止まる]ことに同期すること。スネアの重拍で止まるときは『一瞬明るくなり』、フラッシュカットのときは瞬時に切り替わること。顔はいつも鮮明に見え、白飛びしないこと。\n\n禁止：顔の入れ替え、顔立ちのずれ、体型の変化、腰の異常なねじれ、体の変形、関節の逆折れ。マイクを手から離すこと、両手でマイクを握り続けること。長時間その場で腰を振ること、機械的な揺れ、同じダンス動作の繰り返し、頭を触るループ、髪を何度もかき上げること。両手で親指を立てること、手首を繰り返し返すこと、指でハートを作ること、余分な指、腕が体を貫通すること。両足が滑ること、足裏が浮くこと、重心が不安定なこと、突然のジャンプ、一回転すること。胸を誇張して突き出すこと、過度に反ること、低俗な動き、衣装のずれ落ち。頭頂や靴が切れること、背景が変わること。字幕なし、文字なし、ステッカーなし、透かしなし。人物の一貫性、ダンスの自然さ、重心の安定、動きと歌詞・シンコペーション・スネアの同期を優先してください。';
+const $=id=>document.getElementById(id);
+for (const id of ['f-account','f-chara']) {
+  const saved=localStorage.getItem(id); if(saved) $(id).value=saved;
+  $(id).addEventListener('input',()=>localStorage.setItem(id,$(id).value));
+}
+function caption() {
+  const a=$('f-account').value.trim();
+  return `AIです！\n1972年の歌謡曲風に、赤いクロップドブラウスと黒ベルボトムで歌唱ダンスMVを作ってみました。コピペで使えるプロンプトはガイドにあります。\n全部AIです。${a?'\n'+a:''}`;
+}
+$('caption').textContent=caption();
+$('f-account').addEventListener('input',()=>$('caption').textContent=caption());
+$('make').onclick=()=>{
+  const a=$('f-account').value.trim(), c=$('f-chara').value.trim();
+  $('instruction').textContent=(a?`アカウント名：${a}\n`:'')+(c?`キャラクター設定：\n${c}\n\n`:'')+PROMPT;
+};
+async function copy(id,btn){ await navigator.clipboard.writeText($(id).textContent); btn.textContent='コピーしました'; }
+$('copy-inst').onclick=e=>copy('instruction',e.target);
+$('copy-cap').onclick=e=>copy('caption',e.target);
+</script>
+</body>
+</html>
